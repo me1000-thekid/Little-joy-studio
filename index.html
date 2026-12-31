@@ -32,12 +32,12 @@ async function link(g){
  }
  let bin="";
  for(let i=0;i<payload.length;i+=0x8000)bin+=String.fromCharCode(...payload.subarray(i,i+0x8000));
- const token=prefix+btoa(bin).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");
+ const token=prefix+btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
  return APP_URL+"#gift="+token;
 }
 async function decodeGift(token){
  if(token.startsWith("raw.")||token.startsWith("gz.")){
-  const encoded=token.slice(4).replace(/-/g,"+").replace(/_/g,"/");
+  const encoded=token.slice(token.startsWith("gz.")?3:4).replace(/-/g,"+").replace(/_/g,"/");
   const binary=atob(encoded+"=".repeat((4-encoded.length%4)%4));
   const bytes=Uint8Array.from(binary,ch=>ch.charCodeAt(0));
   let data=bytes;
