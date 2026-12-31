@@ -38,3 +38,34 @@ create policy "Users can delete their own gifts"
   using ((select auth.uid()) = user_id);
 
 grant select, insert, update, delete on public.user_gifts to authenticated;
+
+-- Accounts that have opted into MFA must use an aal2 session to access their gifts.
+-- Accounts without a verified MFA factor can continue using aal1.
+drop policy if exists "MFA assurance for opted-in users" on public.user_gifts;
+create policy "MFA assurance for opted-in users"
+  on public.user_gifts
+  as restrictive
+  for all
+  to authenticated
+  using (
+    array[(select auth.jwt()->>'aal')] <@ (
+      select case
+        when count(id) > 0 then array['aal2']
+        else array['aal1', 'aal2']
+      end
+      from auth.mfa_factors
+      where (select auth.uid()) = user_id
+        and status = 'verified'
+    )
+  )
+  with check (
+    array[(select auth.jwt()->>'aal')] <@ (
+      select case
+        when count(id) > 0 then array['aal2']
+        else array['aal1', 'aal2']
+      end
+      from auth.mfa_factors
+      where (select auth.uid()) = user_id
+        and status = 'verified'
+    )
+  );
