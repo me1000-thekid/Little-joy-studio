@@ -23,7 +23,7 @@ const APP_URL="https://me1000-thekid.github.io/Little-joy-studio/";
 async function link(g){
  const bytes=new TextEncoder().encode(JSON.stringify(g));
  let payload=bytes,prefix="raw.";
- if("CompressionStream" in window){
+ if("CompressionStream" in window && "DecompressionStream" in window){
   try{
    const stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"));
    const zipped=new Uint8Array(await new Response(stream).arrayBuffer());
