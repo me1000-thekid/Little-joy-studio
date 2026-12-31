@@ -1,8 +1,7 @@
 // Public browser configuration for Little Joy Studio.
-// Replace these two placeholder values with the Project URL and publishable key
-// from your Supabase project's Connect / API settings.
+// This file contains only the Supabase project URL and public publishable key.
 // Never put a service_role or secret key in this file.
 window.LJS_SUPABASE = {
-  url: "https://YOUR_PROJECT_ID.supabase.co",
-  anonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  url: "https://yzxzqlndklweixtyfpvq.supabase.co",
+  anonKey: "sb_publishable_nlFSp65ejXSxqds5IYJ4sg_keNO6-Xi"
 };
