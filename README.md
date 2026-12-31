@@ -1,52 +1,71 @@
 # Little Joy Studio
 
-A free, original virtual-gift maker built with plain HTML, CSS, and JavaScript. It runs in a browser and is designed to work on phones, Chromebooks, and desktop computers.
+**Turn a little thought into a gift someone can keep.**
 
-## Included
+Little Joy Studio is a free digital gift-making website for creating thoughtful surprises and sharing them with people who matter. Make a personalized gift in minutes, add your own message or photos, and send it with a shareable link.
 
-- 33 gift styles, including gift boxes, letters, birthdays, photo keepsakes, scratch reveals, bubble wrap, coupons, flower bouquets, memory cards, compliment jars, scavenger hunts, and more.
-- Live gift preview, six color themes, optional photo uploads, and interactive reveal animations.
-- Local gift shelf for gifts created or opened on the current device.
-- Shareable links that carry the gift data in the URL hash.
-- Responsive layout, keyboard-visible focus states, and reduced-motion support.
-- Optional email/password accounts, profile names, password reset, and cross-device gift syncing through Supabase. Creating gifts still works without signing in.
-- No subscriptions, ads, or paid features. The optional account service needs a free Supabase project.
+Create something sweet, funny, memorable, or completely your own — without subscriptions, ads, or paid features.
 
-## Run it
+**Try it:** [Open Little Joy Studio](https://me1000-thekid.github.io/Little-joy-studio/)
 
-1. Extract the ZIP file.
-2. Open `index.html` in a modern browser.
-3. Choose **Create**, pick a gift style, add a message, and press **Create my gift**.
-4. Press **Share gift** to share it.
+## What you can make
 
-## Publish it for shareable links
+Little Joy Studio includes 33 gift styles and interactive experiences, including:
 
-A share link only works for someone else when the site itself is hosted at a public URL. To publish for free with GitHub Pages:
+- Digital gift boxes, letters, birthday surprises, and greeting-style gifts.
+- Photo keepsakes and memory cards.
+- Scratch-to-reveal surprises and interactive gift reveals.
+- Flower bouquets, coupons, compliment jars, and scavenger hunts.
+- Bubble wrap and other playful little experiences.
 
-1. Create a GitHub repository.
-2. Upload `index.html` to the repository root.
-3. Open the repository's **Settings → Pages**.
-4. Select **Deploy from a branch**, choose the `main` branch and `/ (root)`, then save.
-5. After GitHub Pages publishes the site, use its public URL when creating and sharing gifts.
+## Features
 
+- **Personalized gifts:** Add your own title, message, and optional photos.
+- **Live preview:** See your gift as you build it.
+- **Shareable links:** Send a link so someone else can open your gift.
+- **Gift shelf:** Keep track of gifts on your device.
+- **Themes:** Choose from six color themes.
+- **Dark mode:** Switch to a darker appearance in Settings.
+- **Accounts and cloud syncing:** Optional Supabase-powered accounts can sync gifts across devices.
+- **Account security:** Authenticator-app two-factor authentication (2FA) is available through Settings when the account service is configured.
+- **Works across devices:** Responsive for phones, Chromebooks, tablets, and desktop browsers.
+- **Accessibility support:** Keyboard focus styles and reduced-motion support.
 
-## Turn on accounts and cloud saving
+## How to use it
 
-The login and sign-up screens are included, but real accounts need your own Supabase project. GitHub Pages is static hosting and cannot securely create user accounts or store a shared database by itself.
+1. Open [Little Joy Studio](https://me1000-thekid.github.io/Little-joy-studio/).
+2. Choose **Create** and pick a gift style.
+3. Add your message and any optional details or photos.
+4. Preview your creation and make any changes.
+5. Choose **Share gift** to create a link you can send.
 
-1. Create a free project at [Supabase](https://supabase.com/dashboard).
-2. In the Supabase project, find the **Project URL** and **Publishable key** (the older key may be labelled **anon**). Do not use or publish the **service_role** or any secret key.
-3. Open `supabase-config.js` in this repository. Replace `https://YOUR_PROJECT_ID.supabase.co` with the Project URL and replace `YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY` with the publishable/anon key. Save and commit the file.
-4. In the Supabase **SQL Editor**, open a new query, paste the contents of `supabase-setup.sql`, and run it. This creates the user's gift table with Row Level Security so each signed-in user can access only their own gifts.
-5. In Supabase **Authentication → URL Configuration**, set the Site URL to `https://me1000-thekid.github.io/Little-joy-studio/` and add that same URL to the allowed Redirect URLs.
-6. Make sure email confirmations are enabled as desired. New accounts may need to click the confirmation link sent to their email before they can sign in.
+You can create gifts without signing in. Signing in is optional.
 
-After the config file and SQL are set up, the **Log in / Sign up** button becomes active. Existing guest gifts on that browser are imported into the first account that signs in there. Later, each account uses its own local cache and cloud rows, so accounts on the same device do not share their private shelves.
+## Accounts and cloud saving
 
-The Supabase publishable/anon key is intended for browser use; database security depends on the Row Level Security policies in `supabase-setup.sql`. Never put a Supabase secret or service_role key in this public repository.
+Accounts and cross-device syncing use [Supabase](https://supabase.com/). The live website is already configured for its project. If you are setting up your own copy, create a Supabase project, configure the project URL and publishable key in `supabase-config.js`, and run `supabase-setup.sql` in the Supabase SQL Editor.
 
-## Important storage note
+Only use a Supabase **publishable** key (or legacy **anon** key) in browser code. Never put a service-role key or other secret key in this public repository. The SQL setup enables Row Level Security so signed-in users can access only their own cloud gifts.
 
-This is a static, server-free version. Gifts are saved in the browser's local storage on the device where they are created or opened. A shared link contains the gift's information, so anyone with that link can view it. Without the optional Supabase setup, the site stores gifts only in the current browser. With Supabase configured and a user signed in, gifts are also synced to that account’s private cloud shelf. Photo gifts are compressed in the browser; very large photos may still make a long link.
+To enable authenticator-app 2FA, sign in and open **Settings**. Keep access to your authenticator app secure; losing it may make account recovery harder.
 
-The app has no paid features. GitHub Pages and Supabase free plans have their own quotas, limits, and service terms.
+## Privacy and storage
+
+- Without signing in, gifts are stored in the browser on the device where they are created or opened.
+- With an account, gifts can also sync to that account's cloud shelf.
+- A shareable gift link contains the gift information. Anyone who has the link may be able to view the gift, so avoid putting sensitive or private information in a shared gift.
+- Photos are processed in the browser before being included with a gift. Large photos can still make a share link lengthy.
+
+## Built with
+
+Little Joy Studio is built with plain HTML, CSS, and JavaScript. It is designed for static hosting and can be published with GitHub Pages.
+
+## Project structure
+
+- `index.html` — the website and its interface.
+- `supabase-config.js` — public Supabase project configuration.
+- `supabase-setup.sql` — database table and Row Level Security setup.
+
+---
+
+Made for the little moments that mean a lot.
