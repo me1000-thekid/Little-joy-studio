@@ -17,7 +17,7 @@ A free, original virtual-gift maker built with plain HTML, CSS, and JavaScript. 
 1. Extract the ZIP file.
 2. Open `index.html` in a modern browser.
 3. Choose **Create**, pick a gift style, add a message, and press **Create my gift**.
-4. Press **Copy gift link** to share it.
+4. Press **Share gift** to share it.
 
 ## Publish it for shareable links
 
@@ -49,4 +49,4 @@ The Supabase publishable/anon key is intended for browser use; database security
 
 This is a static, server-free version. Gifts are saved in the browser's local storage on the device where they are created or opened. A shared link contains the gift's information, so anyone with that link can view it. Without the optional Supabase setup, the site stores gifts only in the current browser. With Supabase configured and a user signed in, gifts are also synced to that account’s private cloud shelf. Photo gifts are compressed in the browser; very large photos may still make a long link.
 
-All features in this project are free. GitHub Pages has its own service terms and usage limits, which are outside this project.
+The app has no paid features. GitHub Pages and Supabase free plans have their own quotas, limits, and service terms.
