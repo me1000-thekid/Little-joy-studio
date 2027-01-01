@@ -25,6 +25,7 @@ Every gift is a chance to add your own touch.
 - Write a personal title and message.
 - Add photos to make a gift more meaningful.
 - Preview your creation before sharing.
+- Edit saved gifts later without rebuilding them.
 - Pick from six color themes.
 - Enjoy interactive reveals and playful details.
 - Turn on dark mode whenever you prefer a darker look.
