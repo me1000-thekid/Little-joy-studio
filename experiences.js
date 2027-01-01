@@ -293,7 +293,7 @@ function clearEditor(){
   switchToStudio();
 }
 function safeEdit(g){openBuilder(g.experienceId,g)}
-window.LJSExperienceIcon = id => info(id).icon;
+window.LJSExperienceIcon = id => { const found=experiences.find(x=>x.id===id); return found?found.icon:''; };
 window.LJSExperienceRender = giftMarkup;
 window.LJSExperienceAttach = attachGame;
 window.LJSExperienceEdit = safeEdit;
