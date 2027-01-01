@@ -26,8 +26,6 @@ const stickerOptions = {flower:'🌼 🌸 ✿',sparkle:'✨ ⭐ ✧',heart:'💗
 let activeId = 'mystery';
 let editingId = '';
 let photoData = '';
-let storyPage = 0;
-let gardenGrowth = 0;
 let photoRequest = 0;
 
 const style = document.createElement('style');
@@ -119,7 +117,7 @@ function giftMarkup(g){
   const photo=typeof g.photo==='string' && g.photo.length<=1500000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(g.photo)?g.photo:'';
   let game='';
   if(g.experienceId==='mystery'){
-    game='<div class="exp-game"><div class="exp-icon-large">🎀 📦</div><p>There is something waiting inside.</p><button class="primary" type="button" data-exp-action="unlock">Unwrap the mystery</button><div class="exp-result hidden" data-exp-result>'+escapeHTML(items[0])+'</div></div>';
+    game='<div class="exp-game"><div class="exp-icon-large">🎀 📦</div><p>There is something waiting inside.</p><button class="primary" type="button" data-exp-action="unlock">Unwrap the mystery</button><div class="exp-result hidden" data-exp-result>'+escapeHTML(g.reveal||'The real surprise is how much you mean to someone.')+'</div></div>';
   }else if(g.experienceId==='universe'){
     game='<div class="exp-game"><p>Choose a star to reveal a little piece of this universe.</p><div class="exp-actions">'+['✦','★','✧','✦','★','✧'].map((v,i)=>'<button type="button" class="exp-star" data-exp-action="star" data-index="'+(i%items.length)+'">'+v+'</button>').join('')+'</div><div class="exp-result hidden" data-exp-result></div></div>';
   }else if(g.experienceId==='scrapbook'){
@@ -127,7 +125,7 @@ function giftMarkup(g){
     game='<div class="exp-game"><div class="exp-small">A LITTLE COLLECTION OF MOMENTS</div>'+(photo?'<img class="exp-photo" src="'+photo+'" alt="A photo in this scrapbook">':'<div class="exp-icon-large">📷</div>')+'<div class="exp-sticker-row" aria-label="Scrapbook stickers">'+sticker+'</div><div class="exp-scrapbook">'+items.map((v,i)=>'<button class="exp-memory" type="button" data-exp-action="memory" data-index="'+i+'">✿<br><b>Memory '+(i+1)+'</b><br><span class="exp-small">Open this page</span></button>').join('')+'</div><div class="exp-result hidden" data-exp-result></div></div>';
   }else if(g.experienceId==='snowglobe'){
     const scene=sceneOptions[g.scene]||sceneOptions.winter;
-    game='<div class="exp-game"><div class="exp-globe" data-exp-globe>'+scene.art+'</div><p>'+escapeHTML(scene.label)+'</p><button class="primary" type="button" data-exp-action="shake">Shake the globe</button><div class="exp-result hidden" data-exp-result>'+escapeHTML(items[0])+'</div></div>';
+    game='<div class="exp-game"><div class="exp-globe" data-exp-globe>'+scene.art+'</div><p>'+escapeHTML(scene.label)+'</p><button class="primary" type="button" data-exp-action="shake">Shake the globe</button><div class="exp-result hidden" data-exp-result>'+escapeHTML(g.reveal||'May your days be filled with little moments of wonder.')+'</div></div>';
   }else if(g.experienceId==='claw'){
     game='<div class="exp-game"><div class="exp-claw-machine"><div class="exp-prizes">🎁 🧸 ⭐ 💗</div><div class="exp-small">MOVE THE CLAW AND TRY YOUR LUCK</div><div class="exp-icon-large">🕹️</div></div><button class="primary" type="button" data-exp-action="grab">Grab a surprise</button><div class="exp-result hidden" data-exp-result></div></div>';
   }else if(g.experienceId==='wheel'){
@@ -137,9 +135,9 @@ function giftMarkup(g){
   }else if(g.experienceId==='storybook'){
     game='<div class="exp-game"><div class="exp-small" data-exp-page-count></div><div class="exp-story-text" data-exp-story>'+escapeHTML(items[0])+'</div><div class="exp-actions"><button type="button" data-exp-action="prev" disabled>← Previous</button><button class="primary" type="button" data-exp-action="next">Next page →</button></div></div>';
   }else if(g.experienceId==='garden'){
-    game='<div class="exp-game"><div class="exp-garden" data-exp-garden>🌱</div><p data-exp-growth>Water the seed three times to help it bloom.</p><button class="primary" type="button" data-exp-action="water">Water the garden</button><div class="exp-result hidden" data-exp-result>'+escapeHTML(items[0])+'</div></div>';
+    game='<div class="exp-game"><div class="exp-garden" data-exp-garden>🌱</div><p data-exp-growth>Water the seed three times to help it bloom.</p><button class="primary" type="button" data-exp-action="water">Water the garden</button><div class="exp-result hidden" data-exp-result>'+escapeHTML(g.reveal||'A little reminder: good things grow with care.')+'</div></div>';
   }else if(g.experienceId==='escape'){
-    game='<div class="exp-game"><div class="exp-icon-large">🚪 🔐</div><h3>Unlock the little surprise</h3><p>What number comes next in this sequence: 2, 4, 6, __?</p><input class="exp-answer" data-exp-answer inputmode="numeric" aria-label="Puzzle answer" placeholder="Your answer"><div><button class="primary" type="button" data-exp-action="solve">Unlock</button></div><p class="exp-small" data-exp-feedback></p><div class="exp-result hidden" data-exp-result>'+escapeHTML(items[0])+'</div></div>';
+    game='<div class="exp-game"><div class="exp-icon-large">🚪 🔐</div><h3>Unlock the little surprise</h3><p>What number comes next in this sequence: 2, 4, 6, __?</p><input class="exp-answer" data-exp-answer inputmode="numeric" aria-label="Puzzle answer" placeholder="Your answer"><div><button class="primary" type="button" data-exp-action="solve">Unlock</button></div><p class="exp-small" data-exp-feedback></p><div class="exp-result hidden" data-exp-result>'+escapeHTML(g.reveal||'You solved it! Your surprise is that you are appreciated.')+'</div></div>';
   }
   return '<article class="exp-card gift theme-'+theme+'" style="background:'+background+';color:'+foreground+'"><div class="exp-icon-large">'+x.icon+'</div><div class="muted">A LITTLE WORLD'+(g.to?' FOR '+escapeHTML(g.to).toUpperCase():'')+'</div><h2>'+escapeHTML(g.title||x.name)+'</h2><p class="exp-intro">'+escapeHTML(g.message||'A little surprise made just for you.')+'</p>'+(photo && g.experienceId!=='scrapbook'?'<img class="exp-photo" src="'+photo+'" alt="Gift photo">':'')+game+'<p class="muted">'+(g.from?'With care, '+escapeHTML(g.from):'Made with care')+'</p></article>';
 }
