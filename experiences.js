@@ -22,6 +22,7 @@ const sceneOptions = {
   night:{label:'Starry night',art:'🌙 ✨ 🏕️'},
   beach:{label:'Sunny beach',art:'🏖️ 🌊 🐚'}
 };
+const stickerOptions = {flower:'🌼 🌸 ✿',sparkle:'✨ ⭐ ✧',heart:'💗 ♡ 💖',travel:'✈️ 🗺️ 🧳'};
 let activeId = 'mystery';
 let editingId = '';
 let photoData = '';
@@ -45,6 +46,7 @@ style.textContent = [
 '.exp-preview-label{display:block;margin-bottom:10px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.08em}',
 '.exp-card{max-width:720px;margin:10px auto;padding:30px;border-radius:24px;text-align:center;border:1px solid var(--line);box-shadow:0 10px 35px rgba(80,45,65,.08)}',
 '.exp-card h2{font:500 clamp(25px,4vw,36px) Georgia;margin:9px 0 12px}.exp-card .exp-intro{line-height:1.75;white-space:pre-wrap}',
+'.exp-sticker-row{font-size:25px;letter-spacing:7px;margin:10px auto 15px}',
 '.exp-card .exp-icon-large{font-size:65px}.exp-card .exp-photo{display:block;max-width:100%;max-height:260px;object-fit:contain;border-radius:16px;margin:15px auto}',
 '.exp-game{margin:20px auto 4px;padding:18px;border:1px solid rgba(150,120,145,.24);border-radius:20px;background:rgba(255,255,255,.38);max-width:560px}',
 '.exp-result{margin:15px auto 4px;padding:13px;border-radius:14px;background:rgba(255,255,255,.58);line-height:1.7;white-space:pre-wrap}',
@@ -121,7 +123,8 @@ function giftMarkup(g){
   }else if(g.experienceId==='universe'){
     game='<div class="exp-game"><p>Choose a star to reveal a little piece of this universe.</p><div class="exp-actions">'+['✦','★','✧','✦','★','✧'].map((v,i)=>'<button type="button" class="exp-star" data-exp-action="star" data-index="'+(i%items.length)+'">'+v+'</button>').join('')+'</div><div class="exp-result hidden" data-exp-result></div></div>';
   }else if(g.experienceId==='scrapbook'){
-    game='<div class="exp-game"><div class="exp-small">A LITTLE COLLECTION OF MOMENTS</div>'+(photo?'<img class="exp-photo" src="'+photo+'" alt="A photo in this scrapbook">':'<div class="exp-icon-large">📷</div>')+'<div class="exp-scrapbook">'+items.map((v,i)=>'<button class="exp-memory" type="button" data-exp-action="memory" data-index="'+i+'">✿<br><b>Memory '+(i+1)+'</b><br><span class="exp-small">Open this page</span></button>').join('')+'</div><div class="exp-result hidden" data-exp-result></div></div>';
+    const sticker=stickerOptions[g.scene]||stickerOptions.flower;
+    game='<div class="exp-game"><div class="exp-small">A LITTLE COLLECTION OF MOMENTS</div>'+(photo?'<img class="exp-photo" src="'+photo+'" alt="A photo in this scrapbook">':'<div class="exp-icon-large">📷</div>')+'<div class="exp-sticker-row" aria-label="Scrapbook stickers">'+sticker+'</div><div class="exp-scrapbook">'+items.map((v,i)=>'<button class="exp-memory" type="button" data-exp-action="memory" data-index="'+i+'">✿<br><b>Memory '+(i+1)+'</b><br><span class="exp-small">Open this page</span></button>').join('')+'</div><div class="exp-result hidden" data-exp-result></div></div>';
   }else if(g.experienceId==='snowglobe'){
     const scene=sceneOptions[g.scene]||sceneOptions.winter;
     game='<div class="exp-game"><div class="exp-globe" data-exp-globe>'+scene.art+'</div><p>'+escapeHTML(scene.label)+'</p><button class="primary" type="button" data-exp-action="shake">Shake the globe</button><div class="exp-result hidden" data-exp-result>'+escapeHTML(items[0])+'</div></div>';
@@ -219,7 +222,17 @@ function openBuilder(id,g){
   document.getElementById('expTitle').value=g?g.title||'':'';
   document.getElementById('expMessage').value=g?g.message||'':'';
   document.getElementById('expDetails').value=g&&Array.isArray(g.experienceDetails)?g.experienceDetails.join('\n'):'';
-  document.getElementById('expScene').value=g&&sceneOptions[g.scene]?g.scene:'winter';
+  const sceneSelect=document.getElementById('expScene');
+  const sceneLabel=document.querySelector('label[for="expScene"]');
+  if(activeId==='scrapbook'){
+    sceneLabel.textContent='STICKER STYLE';
+    sceneSelect.innerHTML='<option value="flower">Flowers</option><option value="sparkle">Stars & sparkles</option><option value="heart">Hearts</option><option value="travel">Travel stickers</option>';
+    sceneSelect.value=g&&stickerOptions[g.scene]?g.scene:'flower';
+  }else{
+    sceneLabel.textContent='GLOBE SCENE';
+    sceneSelect.innerHTML=Object.keys(sceneOptions).map(key=>'<option value="'+key+'">'+sceneOptions[key].label+'</option>').join('');
+    sceneSelect.value=g&&sceneOptions[g.scene]?g.scene:'winter';
+  }
   document.getElementById('expTheme').value=g&&validThemes.includes(g.theme)?g.theme:'pink';
   document.getElementById('expPhoto').value='';
   document.getElementById('expPhotoStatus').textContent=photoData?'Existing photo kept. Choose another photo to replace it.':'Photos are resized in your browser before being added.';
@@ -318,6 +331,5 @@ document.getElementById('cancelExperienceEdit').addEventListener('click',clearEd
   node.addEventListener('change',renderPreview);
 });
 document.getElementById('expPhoto').addEventListener('change',event=>readPhoto(event.target.files[0]));
-const originalShow=APP().show;
-document.getElementById('experiencesNav').addEventListener('click',()=>originalShow('experiences'));
+nav.style.flexWrap='wrap';
 })();
